@@ -111,16 +111,41 @@
     }
   }
 
-  .welcome-container h1 {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    margin-bottom: 45px;
+  .header-lightning {
+    background-color: #1a237e; /* Dark Indigo color */
+    color: white;
+    font-size: 28px;
     font-weight: 700;
-    font-size: 32px;
-    letter-spacing: 1px;
-    text-transform: none;
+    text-align: center;
+    padding: 20px 0;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1.8px;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
+
+  /* Lightning animation effect on header */
+  .header-lightning::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.4),
+      transparent
+    );
+    transform: skewX(-25deg);
+    animation: lightningMove 2s infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
   .buttons-row {
     display: flex;
     justify-content: space-between;
@@ -186,7 +211,9 @@
 </div>
 
 <div id="welcomePage" class="welcome-container" style="display:none;">
-  <h1>welcome to PROFESSOR TOOLKIT</h1>
+  <div class="header-lightning">
+    WELCOME PROFESSOR USMAN TOOLKIT
+  </div>
 
   <div id="buttonsContainer">
     <!-- Buttons inserted by JS -->
