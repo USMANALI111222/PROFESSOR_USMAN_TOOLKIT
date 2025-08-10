@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - Professor Toolkit</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0; 
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .login-container {
+    width: 350px;
+    padding: 30px 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+    text-align: center;
+  }
+  .login-container h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #5a2e9c;
+    font-size: 28px;
+    letter-spacing: 1.2px;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 12px 0 20px;
+    border: 2px solid #764ba2;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus, input[type="password"]:focus {
+    outline: none;
+    border-color: #667eea;
+  }
+  button.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #764ba2;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(118, 75, 162, 0.6);
+    transition: background 0.3s ease;
+  }
+  button.login-btn:hover {
+    background: #5a2e9c;
+  }
+  .error-msg {
+    color: #d32f2f;
+    margin-bottom: 10px;
+    font-weight: 600;
+    min-height: 22px;
+  }
+
+  /* Welcome page styles with lightning animation */
+  .welcome-container {
+    position: relative;
+    overflow: hidden;
+    max-width: 750px;
+    margin: 50px auto;
+    background: #1e3d59;
+    color: white;
+    border-radius: 12px;
+    padding: 35px 30px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    z-index: 0;
+  }
+  .welcome-container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.4),
+      transparent
+    );
+    transform: skewX(-25deg);
+    animation: lightningMove 2s infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes lightningMove {
+    0% {
+      left: -75%;
+      opacity: 0;
+    }
+    50% {
+      left: 125%;
+      opacity: 0.6;
+    }
+    100% {
+      left: 125%;
+      opacity: 0;
+    }
+  }
+
+  .welcome-container h1 {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 45px;
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: 1px;
+    text-transform: none;
+  }
+  .buttons-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .buttons-row button {
+    width: 45%;
+    padding: 12px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #f39c12; /* yellow */
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .buttons-row button:hover {
+    background-color: #d78b0e; /* darker yellow */
+  }
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #ccc;
+  }
+  /* WhatsApp icon bottom right */
+  .whatsapp-icon {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background-color: #25d366;
+    border-radius: 50%;
+    width: 62px;
+    height: 62px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  .whatsapp-icon img {
+    width: 38px;
+    height: 38px;
+  }
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login-container">
+  <h2>Login to Professor Toolkit</h2>
+  <div id="errorMsg" class="error-msg"></div>
+  <input type="text" id="username" placeholder="Enter Username" autocomplete="off" />
+  <input type="password" id="password" placeholder="Enter Password" autocomplete="off" />
+  <button class="login-btn" onclick="login()">Login</button>
+</div>
+
+<div id="welcomePage" class="welcome-container" style="display:none;">
+  <h1>welcome to PROFESSOR TOOLKIT</h1>
+
+  <div id="buttonsContainer">
+    <!-- Buttons inserted by JS -->
+  </div>
+
+  <footer>© PROFESSOR USMAN</footer>
+</div>
+
+<!-- WhatsApp icon -->
+<a href="https://whatsapp.com/channel/0029VbAkB4c8PgsL6lxMQt1J" target="_blank" class="whatsapp-icon" title="WhatsApp Channel">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+<script>
+  // Separate arrays for usernames and passwords
+  const usernames = [
+    "ali", "hassan", "zarar", "usman", "zeeshan", "anees",
+    "mahad", "salman", "atif", "hanzala", "hasnain", "faizan"
+  ];
+  const passwords = [
+    "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman",
+    "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman", "yourdadisprofessorusman"
+  ];
+
+  // 30 buttons (15 rows x 2 buttons each)
+  const buttonsData = [
+    {name1: "Tool 1", link1: "https://example.com/tool1", name2: "Tool 2", link2: "https://example.com/tool2"},
+    {name1: "Tool 3", link1: "https://example.com/tool3", name2: "Tool 4", link2: "https://example.com/tool4"},
+    {name1: "Tool 5", link1: "https://example.com/tool5", name2: "Tool 6", link2: "https://example.com/tool6"},
+    {name1: "Tool 7", link1: "https://example.com/tool7", name2: "Tool 8", link2: "https://example.com/tool8"},
+    {name1: "Tool 9", link1: "https://example.com/tool9", name2: "Tool 10", link2: "https://example.com/tool10"},
+    {name1: "Tool 11", link1: "https://example.com/tool11", name2: "Tool 12", link2: "https://example.com/tool12"},
+    {name1: "Tool 13", link1: "https://example.com/tool13", name2: "Tool 14", link2: "https://example.com/tool14"},
+    {name1: "Tool 15", link1: "https://example.com/tool15", name2: "Tool 16", link2: "https://example.com/tool16"},
+    {name1: "Tool 17", link1: "https://example.com/tool17", name2: "Tool 18", link2: "https://example.com/tool18"},
+    {name1: "Tool 19", link1: "https://example.com/tool19", name2: "Tool 20", link2: "https://example.com/tool20"},
+    {name1: "Tool 21", link1: "https://example.com/tool21", name2: "Tool 22", link2: "https://example.com/tool22"},
+    {name1: "Tool 23", link1: "https://example.com/tool23", name2: "Tool 24", link2: "https://example.com/tool24"},
+    {name1: "Tool 25", link1: "https://example.com/tool25", name2: "Tool 26", link2: "https://example.com/tool26"},
+    {name1: "Tool 27", link1: "https://example.com/tool27", name2: "Tool 28", link2: "https://example.com/tool28"},
+    {name1: "Tool 29", link1: "https://example.com/tool29", name2: "Tool 30", link2: "https://example.com/tool30"},
+  ];
+
+  function login() {
+    const userInput = document.getElementById("username").value.trim();
+    const passInput = document.getElementById("password").value.trim();
+    const errorDiv = document.getElementById("errorMsg");
+
+    // Find index of username
+    const userIndex = usernames.indexOf(userInput);
+
+    if(userIndex !== -1 && passwords[userIndex] === passInput){
+      errorDiv.textContent = "";
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("welcomePage").style.display = "block";
+      createButtons();
+    } else {
+      errorDiv.textContent = "Wrong username or password";
+    }
+  }
+
+  function createButtons() {
+    const container = document.getElementById("buttonsContainer");
+    container.innerHTML = ""; // clear existing buttons
+
+    buttonsData.forEach(pair => {
+      const row = document.createElement("div");
+      row.className = "buttons-row";
+
+      const btn1 = document.createElement("button");
+      btn1.textContent = pair.name1;
+      btn1.onclick = () => {
+        window.open(pair.link1, "_blank");
+      };
+
+      const btn2 = document.createElement("button");
+      btn2.textContent = pair.name2;
+      btn2.onclick = () => {
+        window.open(pair.link2, "_blank");
+      };
+
+      row.appendChild(btn1);
+      row.appendChild(btn2);
+
+      container.appendChild(row);
+    });
+  }
+</script>
+
+</body>
+</html>
